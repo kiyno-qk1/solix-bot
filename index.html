@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solix | 메신저봇 신청함</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg1:#667eea;
+    --bg2:#764ba2;
+    --card:rgba(255,255,255,0.12);
+    --text:#ffffff;
+    --accent:#ff7eb3;
+}
+
+body.dark{
+    --bg1:#0f2027;
+    --bg2:#203a43;
+    --card:rgba(255,255,255,0.08);
+    --text:#ffffff;
+    --accent:#00f2fe;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Pretendard', sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,var(--bg1),var(--bg2));
+    color:var(--text);
+    min-height:100vh;
+    transition:0.4s;
+}
+
+/* NAV */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 40px;
+}
+
+nav h2{
+    font-weight:700;
+}
+
+nav button{
+    background:var(--accent);
+    border:none;
+    padding:8px 15px;
+    border-radius:10px;
+    cursor:pointer;
+    color:white;
+    font-weight:600;
+}
+
+/* HERO */
+.hero{
+    text-align:center;
+    padding:60px 20px;
+}
+
+.hero h1{
+    font-size:48px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    opacity:0.85;
+    font-size:18px;
+}
+
+/* SECTION */
+.section{
+    padding:60px 20px;
+    max-width:1100px;
+    margin:auto;
+}
+
+/* CARDS */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:var(--card);
+    padding:30px;
+    border-radius:20px;
+    backdrop-filter:blur(20px);
+    transition:0.3s;
+    text-align:center;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h3{
+    font-size:22px;
+    margin-bottom:10px;
+}
+
+.card p{
+    margin-bottom:15px;
+}
+
+.card ul{
+    text-align:left;
+    margin-bottom:15px;
+}
+
+.card ul li{
+    margin-bottom:8px;
+}
+
+/* FORM */
+form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input, select, textarea{
+    padding:12px;
+    border-radius:10px;
+    border:none;
+    outline:none;
+}
+
+textarea{
+    resize:none;
+}
+
+.submit-btn{
+    background:var(--accent);
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.submit-btn:hover{
+    opacity:0.85;
+}
+
+/* FAQ */
+.faq-item{
+    margin-bottom:15px;
+}
+
+.faq-q{
+    cursor:pointer;
+    padding:15px;
+    background:var(--card);
+    border-radius:10px;
+}
+
+.faq-a{
+    max-height:0;
+    overflow:hidden;
+    transition:0.4s;
+    padding:0 15px;
+}
+
+/* TOAST */
+.toast{
+    position:fixed;
+    bottom:30px;
+    right:30px;
+    background:var(--accent);
+    padding:15px 20px;
+    border-radius:10px;
+    display:none;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:30px;
+    opacity:0.6;
+}
+
+/* 버튼 */
+button{
+    padding:10px 15px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+button:hover{
+    opacity:0.85;
+}
+
+/* 모바일 대응 */
+@media(max-width:480px){
+    .card{ width:90%; padding:25px; }
+    nav{ flex-direction:column; gap:10px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h2>⚡ Solix Bot</h2>
+    <button onclick="toggleDark()">🌙 Mode</button>
+</nav>
+
+<section class="hero">
+    <h1>메신저봇 신청함</h1>
+    <p>디스코드 · 텔레그램 · 커스텀 봇 제작 신청</p>
+</section>
+
+<section class="section">
+    <h2>🚀 기능 소개</h2>
+    <div class="grid">
+        <div class="card">🤖 자동 응답 시스템</div>
+        <div class="card">📊 관리자 패널 제공</div>
+        <div class="card">💳 결제 시스템 연동 가능</div>
+        <div class="card">🔐 보안 인증 시스템</div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>📝 신청 폼</h2>
+    <div class="card">
+        <form id="applyForm">
+            <input type="text" id="name" placeholder="이름" required>
+            <input type="email" id="email" placeholder="이메일" required>
+            <select id="platform">
+                <option>Discord</option>
+                <option>Telegram</option>
+                <option>Kakao</option>
+            </select>
+            <textarea rows="4" id="detail" placeholder="원하는 기능 설명"></textarea>
+            <button class="submit-btn">신청하기</button>
+        </form>
+    </div>
+</section>
+
+<section class="section">
+    <h2>💎 요금제</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Free</h3>
+            <p>₩0 / 월</p>
+            <ul>
+                <li>기본 봇 기능</li>
+                <li>1개의 플랫폼 지원</li>
+                <li>최대 100 메시지/월</li>
+            </ul>
+            <button onclick="alert('무료버전 신청 완료!')">신청하기</button>
+        </div>
+
+        <div class="card">
+            <h3>Basic</h3>
+            <p>₩50,000 / 월</p>
+            <ul>
+                <li>자동 응답 기능</li>
+                <li>최대 3개 플랫폼 지원</li>
+                <li>500 메시지/월</li>
+            </ul>
+            <button>신청하기</button>
+        </div>
+
+        <div class="card">
+            <h3>Pro</h3>
+            <p>₩120,000 / 월</p>
+            <ul>
+                <li>고급 AI 응답</li>
+                <li>5개 플랫폼 지원</li>
+                <li>무제한 메시지</li>
+            </ul>
+            <button>신청하기</button>
+        </div>
+
+        <div class="card">
+            <h3>Enterprise</h3>
+            <p>₩300,000 / 월</p>
+            <ul>
+                <li>맞춤형 봇 개발</li>
+                <li>전용 관리자 대시보드</li>
+                <li>우선 지원 + SLA</li>
+            </ul>
+            <button>신청하기</button>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>👥 팀 소개</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Alex Kim</h3>
+            <p>Lead Developer · AI & Backend</p>
+        </div>
+        <div class="card">
+            <h3>Soojin Park</h3>
+            <p>UI/UX Designer · Frontend</p>
+        </div>
+        <div class="card">
+            <h3>David Lee</h3>
+            <p>Project Manager · Client Relations</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>🌟 고객 후기</h2>
+    <div class="grid">
+        <div class="card">"Solix 봇 덕분에 업무 자동화가 훨씬 쉬워졌습니다!" - 김민수</div>
+        <div class="card">"디스코드 서버 관리가 편해졌어요." - 이지은</div>
+        <div class="card">"보안 기능이 확실해서 안심됩니다." - 박철수</div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>📅 로드맵</h2>
+    <div class="grid">
+        <div class="card">2026 Q1 - 베타 서비스 출시</div>
+        <div class="card">2026 Q2 - 결제 시스템 연동</div>
+        <div class="card">2026 Q3 - AI 고도화</div>
+        <div class="card">2026 Q4 - 글로벌 확장</div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>❓ FAQ</h2>
+    <div class="faq-item">
+        <div class="faq-q">제작 기간은?</div>
+        <div class="faq-a">보통 3~7일 소요됩니다.</div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-q">호스팅 포함인가요?</div>
+        <div class="faq-a">별도 문의 바랍니다.</div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-q">유지보수 비용은?</div>
+        <div class="faq-a">월 ₩30,000부터 시작합니다.</div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-q">커스텀 기능 추가 가능?</div>
+        <div class="faq-a">네, 맞춤형 개발 가능합니다.</div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>📬 Contact</h2>
+    <div class="card">
+        <p style="margin-bottom:20px;">
+            다양한 플랫폼에서 최고 퀄리티 봇을 제작합니다.<br>
+            1:1 맞춤 개발 · 빠른 피드백 · 안정적인 운영 지원
+        </p>
+
+        <div style="display:grid; gap:15px; margin-bottom:25px;">
+            <div style="background:var(--card); padding:15px; border-radius:12px;">
+                📧 Email: solix.support@gmail.com
+            </div>
+            <div style="background:var(--card); padding:15px; border-radius:12px;">
+                💬 Discord: Solix#0001
+            </div>
+            <div style="background:var(--card); padding:15px; border-radius:12px;">
+                📱 Telegram: @SolixBot
+            </div>
+        </div>
+
+        <button onclick="scrollToForm()" 
+            style="width:100%; padding:14px; border:none; border-radius:12px; background:var(--accent); color:white; font-weight:600; cursor:pointer;">
+            지금 바로 신청하기 🚀
+        </button>
+    </div>
+</section>
+
+<footer>
+    © 2026 Solix Bot. All rights reserved.
+</footer>
+
+<script>
+// 다크모드 토글
+function toggleDark(){
+    document.body.classList.toggle("dark")
+}
+
+// FAQ 아코디언
+document.querySelectorAll(".faq-q").forEach(q=>{
+    q.addEventListener("click",()=>{
+        const a = q.nextElementSibling
+        a.style.maxHeight = a.style.maxHeight ? null : a.scrollHeight + "px"
+    })
+})
+
+// 신청 폼 스크롤
+function scrollToForm(){
+    document.querySelector("#applyForm").scrollIntoView({behavior:"smooth"})
+}
+
+// 신청 폼 제출
+document.getElementById("applyForm").addEventListener("submit", function(e){
+    e.preventDefault()
+    alert("신청이 접수되었습니다! 무료버전 포함 모든 신청 가능.")
+    this.reset()
+})
+</script>
+
+</body>
+</html>
